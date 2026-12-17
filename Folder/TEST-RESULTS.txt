@@ -1,0 +1,147 @@
+
+> backend@1.0.0 test
+> node --test
+
+TAP version 13
+# Gemini request failed
+# Subtest: valid topic trimmed
+ok 1 - valid topic trimmed
+  ---
+  duration_ms: 1.385362
+  type: 'test'
+  ...
+# Subtest: invalid input {}
+ok 2 - invalid input {}
+  ---
+  duration_ms: 0.360774
+  type: 'test'
+  ...
+# Subtest: invalid input {"topic":" "}
+ok 3 - invalid input {"topic":" "}
+  ---
+  duration_ms: 0.245814
+  type: 'test'
+  ...
+# Subtest: invalid input {"topic":123}
+ok 4 - invalid input {"topic":123}
+  ---
+  duration_ms: 0.150193
+  type: 'test'
+  ...
+# Subtest: invalid input {"topic":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ok 5 - invalid input {"topic":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  ---
+  duration_ms: 0.134229
+  type: 'test'
+  ...
+# Subtest: invalid input {"topic":"x","revisionMode":"true"}
+ok 6 - invalid input {"topic":"x","revisionMode":"true"}
+  ---
+  duration_ms: 0.25692
+  type: 'test'
+  ...
+# Subtest: invalid input {"topic":"x","examType":4}
+ok 7 - invalid input {"topic":"x","examType":4}
+  ---
+  duration_ms: 0.278533
+  type: 'test'
+  ...
+# Subtest: valid AI content
+ok 8 - valid AI content
+  ---
+  duration_ms: 0.302859
+  type: 'test'
+  ...
+# Subtest: reject malformed AI null
+ok 9 - reject malformed AI null
+  ---
+  duration_ms: 0.490717
+  type: 'test'
+  ...
+# Subtest: reject malformed AI {"notes":4,"importance":"⭐","subTop
+ok 10 - reject malformed AI {"notes":4,"importance":"⭐","subTop
+  ---
+  duration_ms: 0.467673
+  type: 'test'
+  ...
+# Subtest: reject malformed AI {"notes":"5 - 3 = 2","importance":"
+ok 11 - reject malformed AI {"notes":"5 - 3 = 2","importance":"
+  ---
+  duration_ms: 0.229229
+  type: 'test'
+  ...
+# Subtest: reject malformed AI {"notes":"5 - 3 = 2","importance":"
+ok 12 - reject malformed AI {"notes":"5 - 3 = 2","importance":"
+  ---
+  duration_ms: 0.978819
+  type: 'test'
+  ...
+# Subtest: reject malformed AI {"notes":"5 - 3 = 2","importance":"
+ok 13 - reject malformed AI {"notes":"5 - 3 = 2","importance":"
+  ---
+  duration_ms: 0.070645
+  type: 'test'
+  ...
+# Subtest: valid payment
+ok 14 - valid payment
+  ---
+  duration_ms: 0.143322
+  type: 'test'
+  ...
+# Subtest: reject payment {"payment_status":"unpaid"}
+ok 15 - reject payment {"payment_status":"unpaid"}
+  ---
+  duration_ms: 0.066949
+  type: 'test'
+  ...
+# Subtest: reject payment {"currency":"usd"}
+ok 16 - reject payment {"currency":"usd"}
+  ---
+  duration_ms: 0.036124
+  type: 'test'
+  ...
+# Subtest: reject payment {"amount_total":1}
+ok 17 - reject payment {"amount_total":1}
+  ---
+  duration_ms: 0.047841
+  type: 'test'
+  ...
+# Subtest: reject payment {"metadata":{"credits":"500"}}
+ok 18 - reject payment {"metadata":{"credits":"500"}}
+  ---
+  duration_ms: 0.032658
+  type: 'test'
+  ...
+# Subtest: reject payment {"mode":"subscription"}
+ok 19 - reject payment {"mode":"subscription"}
+  ---
+  duration_ms: 0.045287
+  type: 'test'
+  ...
+# Subtest: prompt avoids fabricated frequency
+ok 20 - prompt avoids fabricated frequency
+  ---
+  duration_ms: 0.316939
+  type: 'test'
+  ...
+# Subtest: mock Gemini success and invalid response
+ok 21 - mock Gemini success and invalid response
+  ---
+  duration_ms: 2.563046
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111.925805
+Backend syntax check exit: 0
+
+> client@0.0.0 build
+> vite build
+
+sh: 1: vite: not found
