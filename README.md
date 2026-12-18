@@ -552,16 +552,4 @@ This README demonstrates evidence relevant to the assessment criteria:
 
 ---
 
-**README Location:** `/home/rgukt123/Videos/ExamNotes-AI-Updated/README.md`
 
-**All nine mandatory requirements covered:** ✅
-
-**Placeholders to Replace:**
-- `GEMINI_API_KEY_PLACEHOLDER` — actual Gemini API key
-- `STRIPE_SECRET_KEY_PLACEHOLDER` — actual Stripe secret key
-- `STRIPE_WEBHOOK_SECRET_PLACEHOLDER` — actual Stripe webhook secret
-- `VITE_FIREBASE_APIKEY_PLACEHOLDER` — actual Firebase API key
-- Live application URL (if deployed)
-- Demonstration video URL (if available)
-
-**Sensitive Information:** No real API keys, secrets, or credentials are exposed in this README.
