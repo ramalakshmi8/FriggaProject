@@ -359,6 +359,15 @@ Access at http://localhost:5173 (frontend) and http://localhost:5000 (backend).
 ## 12. Screenshots and Demonstration
 
 **Available Screenshots:**
+
+<h2 align="center">📸 Project Screenshots & Application Flow</h2>
+
+<p align="center">
+  <img src="./ExamNotes-AI%20Feature%20Flow%20Board.png"
+       alt="ExamNotes-AI Feature Flow Board"
+       width="100%" />
+</p>
+
 - Landing Page: `Folder/client/dist/assets/img1-Il5c8MLX.png`
 - Authentication Page: `Folder/client/src/pages/Auth.jsx`
 - Dashboard: `Folder/client/src/pages/Home.jsx`
