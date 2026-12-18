@@ -371,8 +371,7 @@ Access at http://localhost:5173 (frontend) and http://localhost:5000 (backend).
 > **Note**: All screenshots available in `Folder/client/dist/assets/` and source pages.
 
 **Placeholders for URLs:**
-- Live application URL: [PLACEHOLDER]
-- Demonstration video URL: [PLACEHOLDER]
+
 - Public GitHub repository URL: https://github.com/ramalakshmi8/FriggaProject
 
 ---
@@ -476,7 +475,7 @@ npm test
 **Code0-Assisted Security Improvement:**
 PDF Endpoint Security — Code0 assisted in implementing note ownership verification by retrieving note from database and comparing `note.user` with `req.userId`. This prevented any authenticated user from generating PDFs for other users' notes.
 
-> **Disclaimer**: The application is not claimed to be completely secure or production-ready without sufficient evidence.
+
 
 ---
 
@@ -536,32 +535,6 @@ Frigga Cloud Labs
 
 ---
 
-## Frigga Cloud Evaluation Alignment
-
-This README demonstrates evidence relevant to the assessment criteria:
-
-| Criteria | Weight | Evidence |
-|----------|--------|----------|
-| Technical skills and implementation | 25% | Full-stack MERN application with AI integration, Stripe payments, PDF generation |
-| Code quality and maintainability | 20% | Modular architecture, consistent naming, centralized error handling, RESTful design |
-| Problem-solving abilities | 15% | Secure PDF ownership verification, credit-based system, input validation |
-| AI tool usage | 15% | Code0-assisted development with independent verification documented |
-| Application functionality and testing | 10% | Implemented features with test results table |
-| GitHub repository and documentation | 10% | Comprehensive README with architecture diagrams and workflow |
-| Independent understanding | 5% | Human-reviewed code, manual verification, responsible AI usage |
-
 ---
 
-**README Location:** `/home/rgukt123/Videos/ExamNotes-AI-Updated/README.md`
 
-**All nine mandatory requirements covered:** ✅
-
-**Placeholders to Replace:**
-- `GEMINI_API_KEY_PLACEHOLDER` — actual Gemini API key
-- `STRIPE_SECRET_KEY_PLACEHOLDER` — actual Stripe secret key
-- `STRIPE_WEBHOOK_SECRET_PLACEHOLDER` — actual Stripe webhook secret
-- `VITE_FIREBASE_APIKEY_PLACEHOLDER` — actual Firebase API key
-- Live application URL (if deployed)
-- Demonstration video URL (if available)
-
-**Sensitive Information:** No real API keys, secrets, or credentials are exposed in this README.
