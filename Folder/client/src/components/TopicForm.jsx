@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "motion/react";
-import { useEffect } from "react";
 import { useState } from "react";
 import { generateNotes } from "../services/api.js";
 import { useDispatch } from "react-redux";
@@ -12,8 +11,6 @@ const TopicForm = ({ setResult, setLoading, loading, setError }) => {
   const [revisionMode, setRevisionMode] = useState(false);
   const [includeDiagram, setIncludeDiagram] = useState(false);
   const [includeChart, setIncludeChart] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [progressText, setProgressText] = useState("");
 
   const dispatch = useDispatch();
   const handleSubmit = async () => {
@@ -54,30 +51,7 @@ const TopicForm = ({ setResult, setLoading, loading, setError }) => {
       setLoading(false);
     }
   };
-  useEffect(() => {
-    if (!loading) {
-      setProgress(0);
-      setProgressText("");
-      return;
-    }
-    let value = 0;
-    const interval = setInterval(() => {
-      value += Math.random() * 8;
-      if (value >= 95) {
-        value = 95;
-        setProgressText("Almost there...");
-        clearInterval(interval);
-      } else if (value > 70) {
-        setProgressText("Finalizing notes...");
-      } else if (value > 40) {
-        setProgressText("processing content...");
-      } else {
-        setProgressText("Generating notes...");
-      }
-      setProgress(Math.floor(value));
-    }, 700);
-    return () => clearInterval(interval);
-  }, [loading]);
+  // The loading state is now used to control button state only
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -140,29 +114,6 @@ const TopicForm = ({ setResult, setLoading, loading, setError }) => {
       >
         {loading ? "Generating Notes..." : "Generate Notes"}
       </motion.button>
-
-      {loading && (
-        <>
-          <div className="mt-4 space-y-4">
-            <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${progress}%` }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="h-3 bg-gradient-to-r from-green-400 via-emerald-400 to-green-500"
-              />
-            </div>
-          </div>
-
-          <div className="flex justify-between text-xs text-gray-300 mt-1">
-            <span>{progressText}</span>
-            <span>{progress}%</span>
-          </div>
-          <p className="text-xs text-gray-400 text-center">
-            This may take 2-5 minutes.Please do not close or refresh the page
-          </p>
-        </>
-      )}
     </motion.div>
   );
 };
