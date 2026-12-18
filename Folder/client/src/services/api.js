@@ -30,11 +30,11 @@ export const generateNotes = async (payload) => {
     throw new Error(err.response?.data?.message || "Failed to generate notes");
   }
 };
-export const downloadPdf = async (result) => {
+export const downloadPdf = async (noteId) => {
   try {
     const response = await axios.post(
       serverUrl + "/api/pdf/generate-notes",
-      { result },
+      { noteId },
       { responseType: "blob", withCredentials: true },
     );
     const blob = new Blob([response.data], { type: "application/pdf" });

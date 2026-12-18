@@ -38,6 +38,9 @@ const FinalResult = ({ result }) => {
   // ✅ Normalize data for both history + new notes
   const data = result?.data || result;
 
+  // Extract note ID for PDF download
+  const noteId = result.notesId || result._id || result.data?.notesId;
+
   if (!data?.subTopics || !data?.questions) return null;
 
   return (
@@ -61,7 +64,7 @@ const FinalResult = ({ result }) => {
           </button>
 
           <button
-            onClick={() => downloadPdf(data)}
+            onClick={() => downloadPdf(noteId)}
             className="px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700"
           >
             Download PDF

@@ -1,36 +1,48 @@
 
 
-import {validateContent} from "../utils/validation.js";
+import { validateContent } from "../utils/validation.js";
 import PDFDocument from "pdfkit";
+import Notes from "../models/notes.model.js";
 
 // 🔥 VERY IMPORTANT: Clean unwanted AI formatting
 const cleanText = (text) => {
   return text
     ?.replace(/\+p\+p\+p/g, "") // remove weird tokens
-    ?.replace(/^#{1,6}\s+/gm, "").replace(/\*\*([^*]+)\*\*/g,"$1")   // remove markdown
+    ?.replace(/^#{1,6}\s+/gm, "").replace(/\*\*([^*]+)\*\*/g, "$1")   // remove markdown
     ?.replace(/\n{2,}/g, "\n") // fix spacing
     ?.trim();
 };
 
 export const pdfDownload = async (req, res) => {
   try {
-    const { result } = req.body;
+    const { noteId } = req.body;
 
-     // 🔍 DEBUG
-
-    // 🔥 VERY IMPORTANT: Validate input
-    if (!result) {
-      return res.status(400).json({ error: "No result provided" });
+    // Validate noteId is provided
+    if (!noteId) {
+      return res.status(400).json({ error: "Note ID is required" });
     }
 
-    // 🔥 VERY IMPORTANT: Normalize data (handles both formats)
-    const data = result?.data ? result.data : result;
+    // Fetch the note from database
+    const note = await Notes.findById(noteId);
+
+    // Verify note exists and belongs to authenticated user
+    if (!note || note.user.toString() !== req.userId) {
+      return res.status(404).json({ error: "Note not found" });
+    }
+
+    // Use the verified note content from database
+    const data = note.content;
 
     if (!data || typeof data !== "object") {
       return res.status(400).json({ error: "Invalid data format" });
     }
 
-    try{validateContent(data);}catch{return res.status(400).json({message:"Invalid notes"});}
+    try {
+      validateContent(data);
+    } catch {
+      return res.status(400).json({ message: "Invalid notes" });
+    }
+
     const doc = new PDFDocument({ margin: 50 });
 
     // 🔥 VERY IMPORTANT: Set headers BEFORE streaming
