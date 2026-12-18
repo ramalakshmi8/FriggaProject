@@ -363,7 +363,7 @@ Access at http://localhost:5173 (frontend) and http://localhost:5000 (backend).
 <h2 align="center">📸 Project Screenshots & Application Flow</h2>
 
 <p align="center">
-  <img src="./ExamNotes-AI%20Feature%20Flow%20Board.png"
+  <img src=Folder/ExamNotes-AI Feature Flow Board.png
        alt="ExamNotes-AI Feature Flow Board"
        width="100%" />
 </p>
